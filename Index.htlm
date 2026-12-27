@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora Mezcla 2T</title>
+    <style>
+        body { font-family: sans-serif; padding: 20px; line-height: 1.6; max-width: 400px; margin: 0 auto; }
+        .input-group { margin-bottom: 15px; }
+        label { display: block; margin-bottom: 5px; }
+        input, select { width: 100%; padding: 10px; box-sizing: border-box; }
+        #resultado { margin-top: 20px; padding: 15px; background: #e0f2fe; border-radius: 8px; font-weight: bold; }
+    </style>
+</head>
+<body>
+    <h2>Mezcla 2T</h2>
+    <div class="input-group">
+        <label>Litros de Nafta:</label>
+        <input type="number" id="nafta" value="1" step="0.5" min="0">
+    </div>
+    <div class="input-group">
+        <label>Proporción (Aceite:Nafta):</label>
+        <select id="proporcion">
+            <option value="50">1:50 (2%)</option>
+            <option value="40">1:40 (2.5%)</option>
+            <option value="25">1:25 (4%)</option>
+        </select>
+    </div>
+    <div id="resultado">Calculando...</div>
+
+    <script>
+        function calcular() {
+            const nafta = parseFloat(document.getElementById('nafta').value) || 0;
+            const proporcion = parseInt(document.getElementById('proporcion').value);
+            const aceiteMl = (nafta * 1000) / proporcion;
+            document.getElementById('resultado').innerText = `Agregá ${aceiteMl.toFixed(0)} ml de aceite.`;
+        }
+        document.getElementById('nafta').addEventListener('input', calcular);
+        document.getElementById('proporcion').addEventListener('change', calcular);
+        calcular();
+    </script>
+</body>
+</html>
