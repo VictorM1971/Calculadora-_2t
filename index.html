@@ -11,7 +11,82 @@
         input, select { width: 100%; padding: 10px; box-sizing: border-box; }
         #resultado { margin-top: 20px; padding: 15px; background: #e0f2fe; border-radius: 8px; font-weight: bold; }
     </style>
-</head>
+</head><!-- Sección interactiva de la mezcla 1:40 -->
+<div class="guia-interactiva">
+  <h3>Tocá cada elemento para ver la proporción</h3>
+  
+  <div class="imagen-contenedor">
+    <img src="mezcla-1l.jpg" alt="Bidón de 1L de nafta, aceite 2T y vaso medidor">
+
+    <!-- Puntos interactivos -->
+    <button class="punto" style="top: 52%; left: 34%;" onclick="mostrarInfo('nafta')">1</button>
+    <button class="punto" style="top: 52%; left: 70%;" onclick="mostrarInfo('aceite')">2</button>
+    <button class="punto" style="top: 76%; left: 53%;" onclick="mostrarInfo('vaso')">3</button>
+    <button class="punto" style="top: 84%; left: 70%;" onclick="mostrarInfo('cartel')">4</button>
+  </div>
+
+  <div id="info-caja" class="info-caja">
+    Tocá uno de los números en la imagen para ver los detalles.
+  </div>
+</div>
+
+<style>
+  .guia-interactiva {
+    max-width: 600px;
+    margin: 20px auto;
+    font-family: sans-serif;
+    text-align: center;
+  }
+  .imagen-contenedor {
+    position: relative;
+    display: inline-block;
+    width: 100%;
+  }
+  .imagen-contenedor img {
+    width: 100%;
+    height: auto;
+    border-radius: 10px;
+    display: block;
+  }
+  .punto {
+    position: absolute;
+    transform: translate(-50%, -50%);
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    border: 2px solid white;
+    background: #d93025;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.4);
+  }
+  .punto:hover {
+    background: #a50e0e;
+    transform: translate(-50%, -50%) scale(1.1);
+  }
+  .info-caja {
+    margin-top: 12px;
+    padding: 12px;
+    background: #f1f3f4;
+    border-left: 4px solid #d93025;
+    border-radius: 6px;
+    font-size: 15px;
+    color: #202124;
+  }
+</style>
+
+<script>
+  function mostrarInfo(parte) {
+    const textos = {
+      nafta: "⛽ <strong>Bidón de Nafta (1 L):</strong> Usá siempre nafta súper fresca. Para 1 litro exacto, volcá primero la mitad, agregá el aceite y completá con el resto.",
+      aceite: "🧴 <strong>Aceite 2T (1 L):</strong> Tiene que ser específico para motores 2 tiempos refrigerados por aire (desmalezadoras/motosierras).",
+      vaso: "📏 <strong>Vaso Medidor (25 ml):</strong> Para una relación 1:40 (2,5%), medí exactamente 25 ml de aceite por cada litro de nafta.",
+      cartel: "📋 <strong>Proporción 1:40 (2,5%):</strong> Es la mezcla estándar para la mayoría de las desmalezadoras. Agitá bien el bidón antes de cargar."
+    };
+    document.getElementById("info-caja").innerHTML = textos[parte];
+  }
+</script>
 <body>
     <h2>Mezcla 2T</h2>
     <div class="input-group">
